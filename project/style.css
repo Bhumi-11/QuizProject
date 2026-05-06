@@ -107,7 +107,6 @@ button:hover { background: var(--primary-hover); transform: translateY(-2px); }
     background: var(--primary);
     transition: 0.5s;
 }
-/* Existing styles from previous response + these: */
 
 .role-grid {
     display: grid;
