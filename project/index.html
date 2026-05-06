@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz | Multi-Role System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Section 1: Role Selection -->
+        <section id="view-role" class="view">
+            <div class="card">
+                <h1>Welcome to EduQuiz</h1>
+                <p>Please select your role to continue</p>
+                <div class="role-grid">
+                    <div class="role-card" onclick="selectRole('teacher')">
+                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                        <span>Teacher</span>
+                        <small>Create and manage quizzes</small>
+                    </div>
+                    <div class="role-card" onclick="selectRole('student')">
+                        <i class="fas fa-user-graduate fa-2x"></i>
+                        <span>Student</span>
+                        <small>Take assigned tests</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Teacher Dashboard (Creation) -->
+        <section id="view-create" class="view hidden">
+            <div class="card wide">
+                <button class="back-btn" onclick="location.reload()"><i class="fas fa-arrow-left"></i> Logout</button>
+                <h2>Teacher Dashboard</h2>
+                <div class="creation-box">
+                    <input type="text" id="q-text" placeholder="Enter Question">
+                    <div class="options-setup">
+                        <div class="opt-row">
+                            <input type="radio" name="correct-idx" value="0" checked>
+                            <input type="text" id="opt-0" placeholder="Option 1">
+                        </div>
+                        <div class="opt-row">
+                            <input type="radio" name="correct-idx" value="1">
+                            <input type="text" id="opt-1" placeholder="Option 2">
+                        </div>
+                        <div class="opt-row">
+                            <input type="radio" name="correct-idx" value="2">
+                            <input type="text" id="opt-2" placeholder="Option 3">
+                        </div>
+                        <div class="opt-row">
+                            <input type="radio" name="correct-idx" value="3">
+                            <input type="text" id="opt-3" placeholder="Option 4">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button onclick="saveQuestion()" class="btn-secondary">Add Question</button>
+                    <p>Total Questions Stored: <b id="q-count">0</b></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Student Quiz View -->
+        <section id="view-quiz" class="view hidden">
+            <div class="progress-container"><div id="progress-bar"></div></div>
+            <div class="card">
+                <div id="quiz-content">
+                    <h2 id="display-q-text"></h2>
+                    <div id="display-options" class="options-grid"></div>
+                    <div id="feedback-msg" class="feedback-msg"></div>
+                </div>
+                <div id="no-quiz-msg" class="hidden">
+                    <i class="fas fa-exclamation-circle fa-3x"></i>
+                    <p>No quiz available. Please wait for a teacher to create one.</p>
+                    <button onclick="location.reload()">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Results -->
+        <section id="view-results" class="view hidden">
+            <div class="card">
+                <i class="fas fa-poll fa-4x icon-accent"></i>
+                <h1>Test Result</h1>
+                <div class="score-box"><span id="res-score">0</span></div>
+                <button onclick="location.reload()">Finish</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
